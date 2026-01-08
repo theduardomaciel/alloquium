@@ -1,2 +1,7 @@
 <h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
+
+<a href="/home">Home</a>
+<a href="/review">Review (blank)</a>
+<a href="/review/cc666658-5136-4086-bff3-71c36196a974"
+	>/review/cc666658-5136-4086-bff3-71c36196a974</a
+>

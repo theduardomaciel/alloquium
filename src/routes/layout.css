@@ -12,7 +12,7 @@
 	--popover: oklch(0.96 0 0);
 	--popover-foreground: oklch(0.1 0 0);
 	--primary: oklch(0.65 0.1898 306.0124);
-	--primary-foreground: oklch(0.05 0 0);
+	--primary-foreground: oklch(0.98 0.0033 17.4542);
 	--secondary: oklch(0.9 0.1365 307.8416);
 	--secondary-foreground: oklch(0.2 0 0);
 	--muted: oklch(0.9 0 0);
@@ -38,7 +38,7 @@
 	--sidebar-border: oklch(0.85 0 0);
 	--sidebar-ring: oklch(0.65 0.1898 306.0124);
 
-	--radius: 0.375rem;
+	--radius: 0.55rem;
 
 	--shadow-x: 0;
 	--shadow-y: 1px;
@@ -172,5 +172,8 @@
 	}
 	body {
 		@apply bg-background font-body text-foreground antialiased;
+	}
+	button {
+		@apply cursor-pointer;
 	}
 }
