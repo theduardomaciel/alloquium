@@ -18,8 +18,8 @@
 	};
 </script>
 
-<Select.Root type="single" bind:value={userPrefersMode.current} class="relative">
-	<Select.Trigger class="w-40" placeholder="Select Theme">
+<Select.Root type="single" bind:value={userPrefersMode.current}>
+	<Select.Trigger class="w-32" placeholder="Select Theme">
 		<svelte:component this={getThemeIcon(userPrefersMode.current)} class="mr-2 inline-block" />
 		{userPrefersMode.current === 'light'
 			? 'Light'
