@@ -6,21 +6,21 @@
 
 :root {
 	--background: oklch(0.9915 0.0061 317.7532);
-	--foreground: oklch(0.1866 0.0562 311.1890);
+	--foreground: oklch(0.1866 0.0562 311.189);
 	--card: oklch(0.9695 0.0183 306.6678);
-	--card-foreground: oklch(0.1866 0.0562 311.1890);
+	--card-foreground: oklch(0.1866 0.0562 311.189);
 	--popover: oklch(0.9595 0.0237 304.4942);
-	--popover-foreground: oklch(0.1866 0.0562 311.1890);
+	--popover-foreground: oklch(0.1866 0.0562 311.189);
 	--primary: oklch(0.4253 0.2122 305.8162);
-	--primary-foreground: oklch(0.1866 0.0562 311.1890);
+	--primary-foreground: oklch(0.1866 0.0562 311.189);
 	--secondary: oklch(0.3828 0.1898 306.0124);
-	--secondary-foreground: oklch(0.1866 0.0562 311.1890);
+	--secondary-foreground: oklch(0.1866 0.0562 311.189);
 	--muted: oklch(0.9449 0.0321 303.4829);
-	--muted-foreground: oklch(0.1866 0.0562 311.1890);
+	--muted-foreground: oklch(0.1866 0.0562 311.189);
 	--accent: oklch(0.3011 0.1365 307.8416);
 	--accent-foreground: oklch(0.9599 0.0265 312.5835);
-	--destructive: oklch(0.3958 0.1331 25.7230);
-	--destructive-foreground: oklch(0.9851 0.0000 89.8756);
+	--destructive: oklch(0.3958 0.1331 25.723);
+	--destructive-foreground: oklch(0.9851 0 89.8756);
 	--border: oklch(0.9449 0.0321 303.4829);
 	--input: oklch(0.9449 0.0321 303.4829);
 	--ring: oklch(0.65 0.1898 306.0124);
@@ -166,6 +166,27 @@
 	--shadow-lg: var(--shadow-lg);
 	--shadow-xl: var(--shadow-xl);
 	--shadow-2xl: var(--shadow-2xl);
+}
+
+@utility container {
+	margin-inline: auto;
+	padding-inline: 1rem;
+
+	@media (min-width: theme(--breakpoint-sm)) {
+		padding-inline: 1.5rem;
+	}
+
+	@media (min-width: theme(--breakpoint-md)) {
+		padding-inline: 2rem;
+	}
+
+	@media (min-width: theme(--breakpoint-lg)) {
+		padding-inline: 3rem;
+	}
+
+	@media (min-width: theme(--breakpoint-xl)) {
+		padding-inline: 4rem;
+	}
 }
 
 @layer base {

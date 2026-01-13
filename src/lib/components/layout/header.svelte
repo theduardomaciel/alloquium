@@ -9,6 +9,7 @@
 
 	import Profile from '../profile.svelte';
 	import SearchBar from '../search-bar.svelte';
+	import { cn } from '$lib/utils';
 
 	interface Item {
 		id: number;
@@ -47,9 +48,12 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -->
 
 <header
-	class="flex w-full flex-col items-center justify-start gap-4 border-b-border px-4 pt-9 pb-6 md:flex-row-reverse md:justify-between lg:px-16 lg:py-12 xl:px-32"
-	class:bg-background={isMenuOpen}
-	class:border-b={isMenuOpen}
+	class={cn(
+		'container flex w-full flex-col items-center justify-start gap-4 border-b border-b-transparent pt-9 pb-6 md:flex-row-reverse md:justify-between lg:py-12',
+		{
+			'border-b-border bg-background/25': isMenuOpen
+		}
+	)}
 	class:expanded={isMenuOpen}
 >
 	<div class="flex flex-row items-center justify-between gap-6 max-md:w-full">
@@ -70,20 +74,22 @@
 	</div>
 	<div class="expanded-section flex w-full flex-col gap-4 md:flex-row">
 		<!-- Expanded section -->
-		<ul class="flex w-full flex-row items-center justify-start gap-2 md:gap-16">
+		<ul class="mr-auto flex flex-row items-center justify-start gap-2 md:gap-16">
 			{#each items as item (item.id)}
 				<li>
 					<a
 						href={item.disabled ? undefined : item.href}
-						class="relative inline-block font-sans leading-0 font-bold text-muted-foreground transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50 max-sm:rounded-md max-sm:px-4 max-sm:py-3 max-sm:not-disabled:hover:bg-muted md:not-disabled:hover:text-foreground"
+						class={cn(
+							'relative inline-block font-sans leading-0 font-bold text-muted-foreground transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50 max-sm:rounded-md max-sm:px-4 max-sm:py-3 max-sm:not-disabled:hover:bg-muted md:not-disabled:hover:text-foreground',
+							{
+								'text-foreground! max-sm:bg-muted':
+									!item.disabled && isActive(item.href),
+								'cursor-not-allowed opacity-50': item.disabled
+							}
+						)}
 						aria-disabled={item.disabled}
 						aria-current={!item.disabled && isActive(item.href) ? 'page' : undefined}
 						onclick={item.disabled ? (e) => e.preventDefault() : undefined}
-						class:!text-foreground={!item.disabled && isActive(item.href)}
-						class:max-sm:bg-muted={!item.disabled && isActive(item.href)}
-						class:cursor-not-allowed={item.disabled}
-						class:opacity-50={item.disabled}
-						class:disabled-link={item.disabled}
 					>
 						<item.icon class="mr-2 inline-block align-middle" />
 						{item.name}
@@ -126,9 +132,5 @@
 			pointer-events: none;
 			transform: translateY(-0.5rem);
 		}
-	}
-
-	.disabled-link {
-		pointer-events: none;
 	}
 </style>

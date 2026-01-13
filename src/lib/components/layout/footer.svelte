@@ -23,7 +23,7 @@
 </script>
 
 <footer
-	class="flex w-full flex-row flex-wrap items-start justify-between gap-9 px-6 py-12 text-sm md:px-12 md:py-12 lg:px-16 xl:px-32 xl:py-20"
+	class="container flex w-full flex-row flex-wrap items-start justify-between gap-9 px-6 py-12 text-sm"
 >
 	<div class="flex flex-row items-start gap-9">
 		<div class="mr-auto flex flex-col items-start gap-3">

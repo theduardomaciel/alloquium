@@ -112,7 +112,7 @@
 ></div>
 
 <main
-	class="z-10 flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-12 px-6 pt-18 pb-12 lg:px-16 lg:py-12 xl:px-32"
+	class="z-10 container flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-12 pt-18 pb-12 lg:py-12"
 >
 	<Logo class="mx-auto h-20 w-full text-foreground md:h-32" />
 	<ul class="flex w-full max-w-400 flex-col items-start justify-center gap-6 md:flex-row">
@@ -139,7 +139,9 @@
 								<span class="mr-4 font-display text-lg font-black"
 									>{item.rank}º</span
 								>
-								<p class="w-full text-center font-body font-medium">{item.title}</p>
+								<p class="line-clamp-1 w-full text-center font-body font-medium">
+									{item.title}
+								</p>
 							</button>
 						{/each}
 						<button
