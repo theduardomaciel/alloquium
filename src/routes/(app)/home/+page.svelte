@@ -112,13 +112,17 @@
 ></div>
 
 <main
-	class="z-10 container flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-12 pt-18 pb-12 lg:py-12"
+	class="z-10 flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-12 pb-12 lg:py-12"
 >
-	<Logo class="mx-auto h-20 w-full text-foreground md:h-32" />
-	<ul class="flex w-full max-w-400 flex-col items-start justify-center gap-6 md:flex-row">
+	<Logo class="container mx-auto h-20 w-full text-foreground md:h-32" />
+	<ul
+		class="container flex w-full max-w-400 snap-x snap-mandatory flex-row items-start justify-start gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] md:snap-none md:overflow-x-visible [&::-webkit-scrollbar]:hidden"
+	>
 		{#each LISTS as list (list)}
 			{#each Object.entries(list) as [category, items] (category)}
-				<div class="flex w-full flex-col items-center justify-center gap-6">
+				<div
+					class="flex w-[calc(100vw-3rem)] shrink-0 snap-center flex-col items-center justify-center gap-6 md:w-full md:shrink"
+				>
 					<div class="flex w-full items-center justify-center gap-4">
 						<svelte:component
 							this={ICONS[category as keyof typeof ICONS]}
