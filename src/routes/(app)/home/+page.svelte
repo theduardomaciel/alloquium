@@ -116,19 +116,21 @@
 >
 	<Logo class="container mx-auto h-20 w-full text-foreground md:h-32" />
 	<ul
-		class="container flex w-full max-w-400 snap-x snap-mandatory flex-row items-start justify-start gap-6 overflow-x-auto scroll-smooth [scrollbar-width:none] md:snap-none md:overflow-x-visible [&::-webkit-scrollbar]:hidden"
+		class="container flex w-full snap-x snap-mandatory grid-cols-2 flex-row items-start justify-start gap-6 gap-y-12 overflow-x-auto scroll-smooth [scrollbar-width:none] max-sm:max-w-400 max-sm:px-8 md:grid md:snap-none md:overflow-x-visible lg:flex [&::-webkit-scrollbar]:hidden"
 	>
 		{#each LISTS as list (list)}
 			{#each Object.entries(list) as [category, items] (category)}
 				<div
-					class="flex w-[calc(100vw-3rem)] shrink-0 snap-center flex-col items-center justify-center gap-6 md:w-full md:shrink"
+					class="flex w-[calc(100vw-4rem)] shrink-0 snap-center flex-col items-center justify-center gap-6 md:w-full md:shrink"
 				>
 					<div class="flex w-full items-center justify-center gap-4">
 						<svelte:component
 							this={ICONS[category as keyof typeof ICONS]}
 							class="h-6 w-6 text-foreground"
 						/>
-						<span class="font-display text-2xl font-bold">Meus {category}</span>
+						<span class="line-clamp-1 font-display text-2xl font-bold"
+							>Meus {category}</span
+						>
 					</div>
 					<ul class="flex w-full flex-col items-center justify-center gap-3">
 						{#each items as item (item.title)}
