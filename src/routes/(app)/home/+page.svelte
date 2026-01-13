@@ -12,6 +12,11 @@
 	import GameIcon from 'phosphor-icons-svelte/IconGameControllerDuotone.svelte';
 	import PlusCircle from 'phosphor-icons-svelte/IconPlusCircleDuotone.svelte';
 	import { resolve } from '$app/paths';
+	import Stars from '$lib/components/stars.svelte';
+
+	import ClockCounterwise from 'phosphor-icons-svelte/IconClockCounterClockwiseDuotone.svelte';
+	import ArrowSquareOut from 'phosphor-icons-svelte/IconArrowSquareOutDuotone.svelte';
+	import Button from '$lib/components/ui/button/button.svelte';
 
 	const LISTS = [
 		{
@@ -80,6 +85,8 @@
 		books: BookIcon,
 		games: GameIcon
 	};
+
+	const TAGS = ['Ficção Científica', 'Drama', 'Aventura', 'Suspense', 'Fantasia'];
 
 	function showModal(content: 'movie' | 'series' | 'book' | 'game', slug: string) {
 		switch (content) {
@@ -162,6 +169,66 @@
 	</ul>
 </main>
 
+{#snippet review()}
+	<div
+		class="relative flex max-h-[80vh] w-full max-w-[80vw] flex-col gap-6 overflow-y-auto scroll-smooth rounded-2xl bg-card py-12 shadow-lg"
+	>
+		<header class="z-30 flex w-full flex-col items-start justify-start gap-4">
+			<img
+				src="https://lightbox-prod.imgix.net/images/assets/TITLE_TREATMENT_mac_sh_175379_B9EB456C-8B9C-4879-91597F882A2CE439.png"
+				class="w-full px-6"
+				alt="A Murder At The End of The World"
+			/>
+			<div
+				class="flex w-full flex-row items-center justify-start gap-4 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+			>
+				<span>2023</span>
+				<div class="flex h-1 min-w-1 rounded-full bg-foreground"></div>
+				<ul class="flex flex-row items-center justify-start gap-4">
+					{#each TAGS as tag (tag)}
+						<li class="text-nowrap">{tag}</li>
+					{/each}
+				</ul>
+			</div>
+		</header>
+		<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground">
+			<h6 class="font-body text-lg font-semibold">Sua Resenha</h6>
+			<p class="font-sans text-base">
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis dolor eget
+				scelerisque egestas. Interdum et malesuada fames ac ante ipsum primis in faucibus.
+				Fusce eget metus commodo, venenatis nunc nec, luctus ipsum...
+			</p>
+			<Stars rating={4} maxStars={5} />
+		</div>
+		<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground">
+			<div
+				class="flex flex-row items-center justify-start gap-3 rounded-sm bg-popover px-5 py-4"
+			>
+				<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
+				<p class="font-display leading-[110%]">
+					Assistido pela última vez em março de 2023
+				</p>
+			</div>
+			<div
+				class="flex flex-row items-center justify-start gap-3 rounded-sm bg-popover px-5 py-4"
+			>
+				<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
+				<p class="font-display leading-[110%]">
+					Já foi reassistido <strong>5 vezes</strong>
+				</p>
+			</div>
+			<Button
+				class="w-full justify-between font-display font-semibold"
+				size="lg"
+				variant="default"
+			>
+				Ver página
+				<ArrowSquareOut class="h-4 w-4" />
+			</Button>
+		</div>
+	</div>
+{/snippet}
+
 {#if page.state.showModal}
-	<Modal close={() => history.back()} />
+	<Modal close={() => history.back()} customContent={review} />
 {/if}
