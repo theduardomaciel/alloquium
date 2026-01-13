@@ -2,8 +2,6 @@
 	import { pushState } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import Header from '$lib/components/layout/header.svelte';
-	import Footer from '$lib/components/layout/footer.svelte';
 	import Modal from '$lib/components/layout/modal.svelte';
 
 	import Logo from '$lib/assets/logo.svg?component';
@@ -109,13 +107,15 @@
 	}
 </script>
 
-<Header />
+<div
+	class="pointer-events-none absolute top-0 left-0 -z-10 h-full w-full bg-radial-(--home-gradient) opacity-20 select-none"
+></div>
 
 <main
-	class="flex min-h-[calc(100vh-72px)] flex-col gap-12 bg-[radial-gradient(ellipse_50.00%_50.00%_at_50.00%_50.00%,rgba(93,10,144,0.25)_0%,rgba(19.96,18.28,18.28,0.25)_100%)] px-6 py-12 lg:px-16 xl:px-32"
+	class="z-10 flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-12 px-6 pt-18 pb-12 lg:px-16 lg:py-12 xl:px-32"
 >
-	<Logo class="mx-auto w-56 text-foreground" />
-	<ul class="flex flex-col items-start justify-center gap-6 md:flex-row">
+	<Logo class="mx-auto h-20 w-full text-foreground md:h-32" />
+	<ul class="flex w-full max-w-400 flex-col items-start justify-center gap-6 md:flex-row">
 		{#each LISTS as list (list)}
 			{#each Object.entries(list) as [category, items] (category)}
 				<div class="flex w-full flex-col items-center justify-center gap-6">
@@ -143,7 +143,7 @@
 							</button>
 						{/each}
 						<button
-							class="flex w-full flex-row items-center justify-center rounded-xl border border-border bg-card bg-[radial-gradient(ellipse_50.05%_2312.44%_at_50.05%_50.98%,#2C0742_0%,#1B0A25_39%,#1A1A1A_100%)] px-6 py-3 text-primary-foreground transition-transform hover:scale-[1.02]"
+							class="flex w-full flex-row items-center justify-center rounded-xl border border-border bg-accent px-6 py-3 text-accent-foreground transition-transform hover:scale-[1.02]"
 						>
 							<PlusCircle class="h-4 w-4" />
 						</button>
@@ -153,8 +153,6 @@
 		{/each}
 	</ul>
 </main>
-
-<Footer />
 
 {#if page.state.showModal}
 	<Modal close={() => history.back()} />
