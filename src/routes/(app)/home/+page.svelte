@@ -171,61 +171,68 @@
 
 {#snippet review()}
 	<div
-		class="relative flex max-h-[80vh] w-full max-w-[80vw] flex-col gap-6 overflow-y-auto scroll-smooth rounded-2xl bg-card py-12 shadow-lg"
+		class="relative grid max-h-[80vh] w-full max-w-[80vw] grid-cols-1 flex-row gap-12 overflow-y-auto scroll-smooth rounded-2xl bg-background py-12 shadow-lg md:grid-cols-[1fr_24rem] md:px-12"
 	>
-		<header class="z-30 flex w-full flex-col items-start justify-start gap-4">
-			<img
-				src="https://lightbox-prod.imgix.net/images/assets/TITLE_TREATMENT_mac_sh_175379_B9EB456C-8B9C-4879-91597F882A2CE439.png"
-				class="w-full px-6"
-				alt="A Murder At The End of The World"
-			/>
-			<div
-				class="flex w-full flex-row items-center justify-start gap-4 overflow-x-auto scroll-smooth px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-			>
-				<span>2023</span>
-				<div class="flex h-1 min-w-1 rounded-full bg-foreground"></div>
-				<ul class="flex flex-row items-center justify-start gap-4">
-					{#each TAGS as tag (tag)}
-						<li class="text-nowrap">{tag}</li>
-					{/each}
-				</ul>
-			</div>
-		</header>
-		<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground">
-			<h6 class="font-body text-lg font-semibold">Sua Resenha</h6>
-			<p class="font-sans text-base">
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis dolor eget
-				scelerisque egestas. Interdum et malesuada fames ac ante ipsum primis in faucibus.
-				Fusce eget metus commodo, venenatis nunc nec, luctus ipsum...
-			</p>
-			<Stars rating={4} maxStars={5} />
-		</div>
-		<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground">
-			<div
-				class="flex flex-row items-center justify-start gap-3 rounded-sm bg-popover px-5 py-4"
-			>
-				<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
-				<p class="font-display leading-[110%]">
-					Assistido pela última vez em março de 2023
+		<div class="z-50 flex h-full w-full min-w-0 flex-1 grow flex-col justify-between gap-6">
+			<header class="z-30 flex w-full flex-col items-start justify-start gap-4">
+				<img
+					src="https://lightbox-prod.imgix.net/images/assets/TITLE_TREATMENT_mac_sh_175379_B9EB456C-8B9C-4879-91597F882A2CE439.png"
+					class="w-full px-6 md:max-w-lg md:px-0"
+					alt="A Murder At The End of The World"
+				/>
+				<div
+					class="flex w-full flex-row items-center justify-start gap-4 overflow-x-auto scroll-smooth px-6 pr-0 [scrollbar-width:none] md:px-0 [&::-webkit-scrollbar]:hidden"
+				>
+					<span>2023</span>
+					<div class="flex h-1 min-w-1 rounded-full bg-foreground"></div>
+					<ul class="flex flex-row items-center justify-start gap-4">
+						{#each TAGS as tag (tag)}
+							<li class="text-nowrap">{tag}</li>
+						{/each}
+					</ul>
+				</div>
+			</header>
+			<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground md:px-0">
+				<h6 class="font-body text-lg font-semibold">Sua Resenha</h6>
+				<p class="font-sans text-base">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis dolor eget
+					scelerisque egestas. Interdum et malesuada fames ac ante ipsum primis in
+					faucibus. Fusce eget metus commodo, venenatis nunc nec, luctus ipsum...
 				</p>
+				<Stars rating={4} maxStars={5} />
 			</div>
-			<div
-				class="flex flex-row items-center justify-start gap-3 rounded-sm bg-popover px-5 py-4"
-			>
-				<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
-				<p class="font-display leading-[110%]">
-					Já foi reassistido <strong>5 vezes</strong>
-				</p>
+			<div class="flex flex-col items-start justify-start gap-2 px-6 text-foreground md:px-0">
+				<div
+					class="flex w-full flex-row items-center justify-start gap-3 rounded-md bg-popover px-5 py-4"
+				>
+					<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
+					<p class="font-display leading-[110%]">
+						Assistido pela última vez em março de 2023
+					</p>
+				</div>
+				<div
+					class="flex w-full flex-row items-center justify-start gap-3 rounded-md bg-popover px-5 py-4"
+				>
+					<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
+					<p class="font-display leading-[110%]">
+						Já foi reassistido <strong>5 vezes</strong>
+					</p>
+				</div>
+				<Button
+					class="h-12 w-full justify-between font-display font-semibold"
+					size="lg"
+					variant="default"
+				>
+					Ver página
+					<ArrowSquareOut class="h-4 w-4" />
+				</Button>
 			</div>
-			<Button
-				class="w-full justify-between font-display font-semibold"
-				size="lg"
-				variant="default"
-			>
-				Ver página
-				<ArrowSquareOut class="h-4 w-4" />
-			</Button>
 		</div>
+		<img
+			src="https://a.ltrbxd.com/resized/film-poster/1/0/8/9/5/2/7/1089527-a-murder-at-the-end-of-the-world-0-2000-0-3000-crop.jpg?v=d7b894a484"
+			alt="A Murder At The End Of The World"
+			class="relative z-0 hidden h-full min-w-0 rounded-lg object-contain opacity-100 md:block"
+		/>
 	</div>
 {/snippet}
 
