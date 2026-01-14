@@ -14,9 +14,16 @@
 	import ArrowRight from 'phosphor-icons-svelte/IconArrowRightFill.svelte';
 	import FilmSlate from 'phosphor-icons-svelte/IconFilmSlateDuotone.svelte';
 	import ShareNetwork from 'phosphor-icons-svelte/IconShareNetworkDuotone.svelte';
+	import Heart from 'phosphor-icons-svelte/IconHeartDuotone.svelte';
 
 	import { Button } from '$lib/components/ui/button';
 	import Card from '$lib/components/card.svelte';
+	import Ranking from '$lib/components/ranking.svelte';
+	import RatingStars from '$lib/components/rating-stars.svelte';
+	import Avatar from '$lib/components/ui/avatar/avatar.svelte';
+	import { AvatarImage } from '$lib/components/ui/avatar';
+	import AvatarFallback from '$lib/components/ui/avatar/avatar-fallback.svelte';
+	import RankingLabel from '$lib/components/ranking-label.svelte';
 
 	const ratingMap: Record<
 		string,
@@ -123,9 +130,20 @@
 				{/each}
 			</span>
 		</div>
-		<div class="flex flex-col items-start justify-start gap-2 font-sans">
-			<h6 class="text-sm font-bold uppercase">SINOPSE</h6>
-			<p class="max-w-3xl text-foreground/80">{data.series.description}</p>
+		<div class="flex w-full flex-row items-start justify-between gap-4">
+			<div class="flex flex-col items-start justify-start gap-2 font-sans">
+				<h6 class="text-sm font-bold uppercase">SINOPSE</h6>
+				<p class="max-w-3xl text-foreground/80">{data.series.description}</p>
+			</div>
+
+			<div class="relative block max-w-2/5 object-cover">
+				<img
+					src={data.series.posterUrl}
+					alt={data.series.title}
+					class="mb-12 rounded-md object-cover"
+				/>
+				<Ranking class="absolute -bottom-6 left-1/2 -translate-x-1/2" />
+			</div>
 		</div>
 		<div class="flex flex-col items-start justify-start gap-2">
 			<h6 class="font-sans text-sm font-bold uppercase">Gêneros</h6>
@@ -194,24 +212,6 @@
 			</div>
 		</div>
 	</section>
-	<Card
-		header={{
-			title: 'Detalhes da Série',
-			icon: ArrowRight,
-			href: '#'
-		}}
-		items={[
-			{ label: 'Episódios', value: { label: data.series.episodesCount.toString() } },
-			{
-				label: 'Tempo total assistido',
-				value: { label: `${data.series.viewingTime.total} minutos` }
-			},
-			{
-				label: 'Média por episódio',
-				value: { label: `${data.series.viewingTime.averagePerEpisode} minutos` }
-			}
-		]}
-	/>
 
 	<Card
 		header={{
@@ -234,4 +234,85 @@
 			}
 		]}
 	/>
+
+	<Card
+		header={{
+			title: 'Avaliação da Crítica'
+		}}
+		items={[
+			{
+				label: 'IMDb',
+				icon: 'imdb',
+				value: { label: '7.8' }
+			},
+			{
+				label: 'Rotten Tomatoes',
+				icon: 'rotten-tomatoes',
+				value: { label: '85%' }
+			}
+		]}
+	/>
+
+	<Card
+		header={{
+			title: 'Tempo de Exibição'
+		}}
+		items={[
+			{
+				label: 'Média por episódio',
+				value: { label: '42m' }
+			},
+			{
+				label: 'Total',
+				value: { label: '7h45m' }
+			}
+		]}
+	/>
+
+	<div class="flex w-full flex-col items-start justify-start gap-6 font-sans">
+		<h6 class="w-full border-b border-border pb-2 text-sm font-bold uppercase">AVALIAÇÕES</h6>
+		<ul class="flex w-full flex-col items-start justify-start gap-8">
+			{#each data.series.userReviews as review (review.id)}
+				{@const daysAgo = Math.floor(
+					(new Date().getTime() - new Date(review.reviewDate).getTime()) /
+						(1000 * 60 * 60 * 24)
+				)}
+				<div class="flex flex-row items-start justify-between gap-4">
+					<!-- User image -->
+					<div class="relative">
+						<Avatar class="h-11 w-11 rounded-lg">
+							<AvatarImage src={review.user.imageUrl} alt={review.user.name} />
+							<AvatarFallback class="rounded-lg"
+								>{review.user.name.charAt(0)}</AvatarFallback
+							>
+						</Avatar>
+						<RankingLabel
+							class="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-50"
+							size="small"
+							label={`${review.rank}º`}
+						/>
+					</div>
+					<div class="flex flex-col items-start justify-start gap-3">
+						<div class="flex flex-col items-start justify-start gap-1">
+							<p>Avaliação por {review.user.name}</p>
+							<RatingStars rating={review.rating} size="small" />
+						</div>
+						<p class="max-w-3xl text-foreground/80">{review.comment}</p>
+						<div class="flex w-full flex-row items-center justify-between gap-4">
+							<div class="flex flex-row items-center justify-start gap-3 text-sm">
+								<button
+									class="flex flex-row items-center justify-start gap-2 font-body font-bold opacity-50 transition-transform duration-75 hover:scale-105 hover:opacity-100"
+								>
+									<Heart class="h-4 w-4 text-foreground" />
+									Curtir
+								</button>
+								<span>{review.likes} curtidas</span>
+							</div>
+							<span class="text-sm">há {daysAgo} dias</span>
+						</div>
+					</div>
+				</div>
+			{/each}
+		</ul>
+	</div>
 </main>

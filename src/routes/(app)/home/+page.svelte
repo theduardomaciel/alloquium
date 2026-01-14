@@ -12,7 +12,7 @@
 	import GameIcon from 'phosphor-icons-svelte/IconGameControllerDuotone.svelte';
 	import PlusCircle from 'phosphor-icons-svelte/IconPlusCircleDuotone.svelte';
 	import { resolve } from '$app/paths';
-	import Stars from '$lib/components/stars.svelte';
+	import Stars from '$lib/components/rating-stars.svelte';
 
 	import ClockCounterwise from 'phosphor-icons-svelte/IconClockCounterClockwiseDuotone.svelte';
 	import ArrowSquareOut from 'phosphor-icons-svelte/IconArrowSquareOutDuotone.svelte';

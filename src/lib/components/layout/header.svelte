@@ -107,7 +107,7 @@
 
 <style>
 	header {
-		--collapsed-height: 140px;
+		--collapsed-height: 98px;
 		--expanded-height: 1000px;
 		min-height: var(--collapsed-height);
 		max-height: var(--collapsed-height);

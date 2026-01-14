@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { cn } from '$lib/utils';
 	import type { Component } from 'svelte';
-	import type { ClassValue } from 'svelte/elements';
+	import type { ClassValue, SVGAttributes } from 'svelte/elements';
+
+	import RottenTomatoesIcon from '$lib/assets/icons/rotten-tomatoes.svg?component';
+	import IMDbIcon from '$lib/assets/icons/imdb.svg?component';
 
 	type $$ComponentProps = {
 		class?: ClassValue;
@@ -18,7 +21,7 @@
 		items?: Array<{
 			label: string;
 			image?: string;
-			icon?: Component<$$ComponentProps, {}, ''>;
+			icon?: string;
 			value: {
 				label: string;
 				url?: string;
@@ -26,8 +29,36 @@
 		}>;
 	}
 
+	const iconsMap: Record<
+		string,
+		{
+			icon: Component<SVGAttributes<SVGSVGElement>>;
+		}
+	> = {
+		'rotten-tomatoes': {
+			icon: RottenTomatoesIcon
+		},
+		imdb: {
+			icon: IMDbIcon
+		}
+	};
+
 	let { header, description, items }: CardProps = $props();
 </script>
+
+{#snippet headerContent()}
+	<span class="flex flex-row items-center justify-start">
+		{#if header.titleIcon}
+			<header.titleIcon class="mr-4 h-6 w-6 text-foreground" />
+		{/if}
+		<h5 class="font-display text-lg font-bold text-foreground">
+			{header.title}
+		</h5>
+	</span>
+	{#if header.icon}
+		<header.icon class="h-6 w-6 text-foreground" />
+	{/if}
+{/snippet}
 
 <div
 	class="flex w-full flex-col items-start justify-start overflow-hidden rounded-xl border border-border"
@@ -35,35 +66,31 @@
 	<header
 		class="flex w-full flex-row items-center justify-between border-b border-border bg-card"
 	>
-		<a
-			class={cn(
-				'flex w-full flex-row items-center justify-between gap-3 px-6 py-4 transition-colors duration-200',
-				{
-					'hover:bg-popover': header.href
-				}
-			)}
-			href={header.href ?? '#'}
-		>
-			<span class="flex flex-row items-center justify-start">
-				{#if header.titleIcon}
-					<header.titleIcon class="mr-4 h-6 w-6 text-foreground" />
-				{/if}
-				<h5 class="font-display text-lg font-bold text-foreground">
-					{header.title}
-				</h5>
-			</span>
-			{#if header.icon}
-				<header.icon class="h-6 w-6 text-foreground" />
-			{/if}
-		</a>
+		{#if header.href}
+			<a
+				class={cn(
+					'flex w-full flex-row items-center justify-between gap-3 px-6 py-4 transition-colors duration-200',
+					{
+						'hover:bg-popover': header.href
+					}
+				)}
+				href={header.href ?? '#'}
+			>
+				{@render headerContent()}
+			</a>
+		{:else}
+			<div class={cn('flex w-full flex-row items-center justify-between gap-3 px-6 py-4')}>
+				{@render headerContent()}
+			</div>
+		{/if}
 	</header>
 	{#if description}
-		<p class="w-full px-6 pt-4 pb-2 font-sans text-base text-foreground">{description}</p>
+		<p class="w-full px-6 pt-6 font-sans text-base text-foreground">{description}</p>
 	{/if}
 	{#if items && items.length > 0}
-		<ul class="flex w-full flex-col items-start justify-start divide-y divide-border">
+		<ul class="flex w-full flex-col items-start justify-start gap-4 p-6">
 			{#each items as item}
-				<li class="flex w-full flex-row items-center justify-between px-6 py-4">
+				<li class="flex w-full flex-row items-center justify-between">
 					<div class="flex flex-row items-center justify-start gap-4">
 						{#if item.image}
 							<img
@@ -71,8 +98,9 @@
 								alt={item.label}
 								class="h-9 w-9 rounded-md border border-border bg-black object-contain p-1"
 							/>
-						{:else if item.icon}
-							<item.icon class="h-4 w-4" />
+						{:else if item.icon && iconsMap[item.icon]}
+							{@const iconComponent = iconsMap[item.icon]}
+							<iconComponent.icon class="h-5 w-5" />
 						{/if}
 						<span class="font-body text-base font-bold text-foreground">
 							{item.label}
@@ -85,7 +113,7 @@
 							>{item.value.label}</a
 						>
 					{:else}
-						<span class="font-display text-sm font-semibold text-foreground">
+						<span class="font-sans text-base font-normal text-foreground">
 							{item.value.label}
 						</span>
 					{/if}

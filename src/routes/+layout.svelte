@@ -7,7 +7,10 @@
 	let { children } = $props();
 </script>
 
-<svelte:head><link rel="icon" type="image/svg" href={'/favicon.svg'} /></svelte:head>
+<svelte:head
+	><link rel="icon" type="image/svg" href={'/favicon.svg'} />
+	<title>alloquium</title>
+</svelte:head>
 
 <ModeWatcher />
 {@render children()}
