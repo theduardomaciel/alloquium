@@ -24,6 +24,7 @@
 	import { AvatarImage } from '$lib/components/ui/avatar';
 	import AvatarFallback from '$lib/components/ui/avatar/avatar-fallback.svelte';
 	import RankingLabel from '$lib/components/ranking-label.svelte';
+	import { cn } from '$lib/utils';
 
 	const ratingMap: Record<
 		string,
@@ -96,8 +97,19 @@
 	};
 </script>
 
+<div class="pointer-events-none absolute top-0 left-0 -z-10 h-128 w-full select-none">
+	<img
+		src="https://a.ltrbxd.com/resized/sm/upload/aj/5c/su/0p/a%20murder-1200-1200-675-675-crop-000000.jpg?v=4b8ac763e9"
+		alt=""
+		class="z-10 h-full w-full object-cover"
+	/>
+	<div
+		class="absolute top-0 left-0 z-20 h-full w-full bg-linear-to-b from-background/35 to-background"
+	></div>
+</div>
+
 <main
-	class="z-10 container flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-6 pb-12 lg:py-12"
+	class="z-10 container flex min-h-[calc(100vh-150px)] flex-col items-center justify-center gap-6 pt-24 pb-12 lg:py-12"
 >
 	<section class="flex flex-col items-start justify-start gap-4">
 		<img
@@ -105,16 +117,17 @@
 			alt={data.series.title}
 			class="w-full font-display text-4xl font-bold md:max-w-lg"
 		/>
-		<div
-			class="flex w-full flex-row flex-wrap items-center justify-start gap-3 text-sm text-foreground"
-		>
-			{#if data.series.rating}
-				{@const ratingInfo = ratingMap[data.series.rating]}
-				<ratingInfo.icon class="h-4 w-4" />
-			{/if}
-			<span class="font-body">
-				Série de {data.series.releasedAt.split('-')[0]} &bull; {data.series.episodesCount} episódios
-			</span>
+		<div class="flex w-full flex-col items-start justify-start gap-3 text-sm text-foreground">
+			<div class="flex flex-row items-center justify-start gap-3">
+				{#if data.series.rating}
+					{@const ratingInfo = ratingMap[data.series.rating]}
+					<ratingInfo.icon class="h-4 w-4" />
+				{/if}
+				<span class="font-body">
+					Série de {data.series.releasedAt.split('-')[0]} &bull; {data.series
+						.episodesCount} episódios
+				</span>
+			</div>
 			<span class="font-sans">
 				Dirigido por
 				{#each Object.values(data.series.directors) as director, index (director.name)}
@@ -130,21 +143,31 @@
 				{/each}
 			</span>
 		</div>
-		<div class="flex w-full flex-row items-start justify-between gap-4">
-			<div class="flex flex-col items-start justify-start gap-2 font-sans">
+		<div class="grid w-full grid-cols-6 flex-row items-start justify-between gap-4">
+			<div class="col-span-4 flex flex-col items-start justify-start gap-2 font-sans">
 				<h6 class="text-sm font-bold uppercase">SINOPSE</h6>
 				<p class="max-w-3xl text-foreground/80">{data.series.description}</p>
 			</div>
 
-			<div class="relative block max-w-2/5 object-cover">
+			<div class="relative col-span-2 block object-cover">
 				<img
 					src={data.series.posterUrl}
 					alt={data.series.title}
-					class="mb-12 rounded-md object-cover"
+					class={cn('rounded-md object-cover', {
+						'mb-12': data.series.description && data.series.description.length > 300
+					})}
 				/>
-				<Ranking class="absolute -bottom-6 left-1/2 -translate-x-1/2" />
+				{#if data.series.description && data.series.description.length > 300}
+					<Ranking class="absolute -bottom-6 left-1/2 -translate-x-1/2" />
+				{/if}
 			</div>
 		</div>
+		{#if data.series.description && data.series.description.length <= 300}
+			<div class="flex w-full flex-row items-center justify-between md:hidden">
+				<h6 class="font-sans text-sm font-bold uppercase">Seu Rank</h6>
+				<Ranking direction="horizontal" size="medium" />
+			</div>
+		{/if}
 		<div class="flex flex-col items-start justify-start gap-2">
 			<h6 class="font-sans text-sm font-bold uppercase">Gêneros</h6>
 			<ul class="flex w-full flex-row flex-wrap items-center justify-start gap-3">
@@ -179,7 +202,7 @@
 			</div>
 			<div class="flex w-full flex-row items-center justify-between gap-3">
 				<div
-					class="flex w-full flex-row items-center justify-start gap-3 rounded-md bg-card px-5 py-3"
+					class="flex h-14 w-full flex-row items-center justify-start gap-3 rounded-md bg-card px-5"
 				>
 					<ClockCounterwise class="mr-2 inline h-5 min-w-5 text-foreground/70" />
 					<p class="font-display leading-[110%]">
@@ -187,12 +210,12 @@
 					</p>
 				</div>
 				<button
-					class="rounded-md bg-card px-6 py-4 outline outline-border transition-colors duration-75 hover:bg-popover"
+					class="aspect-square h-14 rounded-md bg-card px-6 outline outline-border transition-colors duration-75 hover:bg-popover"
 				>
 					-
 				</button>
 				<button
-					class="rounded-md bg-card px-6 py-4 outline outline-border transition-colors duration-75 hover:bg-popover"
+					class="aspect-square h-14 rounded-md bg-card px-6 outline outline-border transition-colors duration-75 hover:bg-popover"
 				>
 					+
 				</button>

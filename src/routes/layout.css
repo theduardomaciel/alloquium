@@ -59,6 +59,7 @@
 	--spacing: 0.25rem;
 
 	--home-gradient: 50% 50% at 50% 50%, var(--primary) 0%, var(--background) 100%;
+	--content-gradient: 180deg, var(--background) 0%, var(--background) 100%;
 
 	--font-sans: 'DM Sans', system-ui, sans-serif;
 	--font-body: 'Work Sans', system-ui, sans-serif;

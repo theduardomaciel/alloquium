@@ -2,22 +2,26 @@
 	import { cn } from '$lib/utils';
 	import TrophyIcon from 'phosphor-icons-svelte/IconTrophyDuotone.svelte';
 
-	let { label, class: className = '', size = 'default' } = $props();
+	let { label, class: className = '', size = 'large' } = $props();
 </script>
 
 <div
-	class={cn('flex -rotate-2 flex-row items-center justify-center gap-4', className, {
-		'gap-2': size === 'small'
+	class={cn('flex -rotate-2 flex-row items-center justify-center', className, {
+		'gap-2': size === 'small',
+		'gap-3': size === 'medium',
+		'gap-4': size === 'large'
 	})}
 >
 	<TrophyIcon
 		class={cn('inline h-9 w-9', {
-			'h-3 w-3': size === 'small'
+			'h-3 w-3': size === 'small',
+			'h-6 w-6': size === 'medium'
 		})}
 	/>
 	<span
 		class={cn('font-display leading-none font-black', {
-			'text-5xl': size === 'default',
+			'text-5xl': size === 'large',
+			'text-3xl': size === 'medium',
 			'text-sm': size === 'small'
 		})}>{label}</span
 	>

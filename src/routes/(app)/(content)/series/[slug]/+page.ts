@@ -86,6 +86,7 @@ export const load: PageLoad = ({ params }) => {
 			},
 			posterUrl:
 				'https://a.ltrbxd.com/resized/film-poster/1/0/8/9/5/2/7/1089527-a-murder-at-the-end-of-the-world-0-1000-0-1500-crop.jpg?v=d7b894a484',
+			titleUrl: 'https://imgur.com/rxc7H52.png',
 			rating: Rating.Rate16,
 			genres: ['Mystery', 'Thriller', 'Drama'],
 			releasedAt: '2023-11-22',

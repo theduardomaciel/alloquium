@@ -51,7 +51,7 @@
 	class={cn(
 		'container flex w-full flex-col items-center justify-start gap-4 border-b border-b-transparent pt-9 pb-6 md:flex-row-reverse md:justify-between lg:py-12',
 		{
-			'border-b-border bg-background/25': isMenuOpen
+			'border-b-border bg-background/65': isMenuOpen
 		}
 	)}
 	class:expanded={isMenuOpen}
@@ -112,11 +112,18 @@
 		min-height: var(--collapsed-height);
 		max-height: var(--collapsed-height);
 		overflow: hidden;
-		transition: max-height 400ms cubic-bezier(0.4, 0, 0.2, 1);
+		transition:
+			max-height 400ms cubic-bezier(0.4, 0, 0.2, 1),
+			background-color 220ms ease,
+			border-color 220ms ease,
+			backdrop-filter 220ms ease;
 		will-change: max-height;
 	}
 	header.expanded {
 		max-height: var(--expanded-height);
+		background-color: rgba(0, 0, 0, 0.04); /* or your token */
+		border-color: var(--border, rgba(0, 0, 0, 0.12));
+		backdrop-filter: blur(8px);
 	}
 	.expanded-section {
 		opacity: 1;
