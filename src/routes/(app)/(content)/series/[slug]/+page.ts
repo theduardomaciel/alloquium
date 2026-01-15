@@ -92,8 +92,12 @@ export const load: PageLoad = ({ params }) => {
 			releasedAt: '2023-11-22',
 			directors: {
 				'1': {
-					name: 'Rian Johnson',
-					url: 'https://en.wikipedia.org/wiki/Rian_Johnson'
+					name: 'Brit Marling',
+					url: 'https://en.wikipedia.org/wiki/Brit_Marling'
+				},
+				'2': {
+					name: 'Zal Batmanglij',
+					url: 'https://en.wikipedia.org/wiki/Zal_Batmanglij'
 				}
 			},
 			countries: ['US'],

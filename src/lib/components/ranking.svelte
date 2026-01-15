@@ -18,7 +18,7 @@
 		<CaretUpIcon
 			class={cn('opacity-50 drop-shadow-lg drop-shadow-white/20', {
 				'h-6 w-6': size === 'medium',
-				'h-9 w-9': size === 'large'
+				'h-24 w-24': size === 'large'
 			})}
 		/>
 	</button>
@@ -27,7 +27,7 @@
 		<CaretUpIcon
 			class={cn('rotate-180', {
 				'h-6 w-6': size === 'medium',
-				'h-9 w-9': size === 'large'
+				'h-24 w-24': size === 'large'
 			})}
 		/>
 	</button>
